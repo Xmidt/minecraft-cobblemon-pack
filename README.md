@@ -19,17 +19,33 @@ This repo **is** the pack. The dedicated server and every Prism Launcher instanc
 
 You need [Prism Launcher](https://prismlauncher.org/) and a Minecraft account. To reach the server, you also need to be on the tailnet (ask the server owner).
 
-### 1. Create the instance
+### Quick way: import the ready-made instance (recommended)
+1. In Prism, click **Add Instance** → **Import**.
+2. Paste this link and click **OK**:
+   ```
+   https://raw.githubusercontent.com/Xmidt/minecraft-cobblemon-pack/main/prism/Cobble-Crew.zip
+   ```
+   (Or download the file and pick it with **Browse**.)
+3. Double-click **Cobble Crew** to launch. The first launch downloads Java 21 and about 50 mods, so give it a few minutes.
+4. **Multiplayer** → *Cobble Crew* is already in the server list. Join.
+
+The import sets everything up: Minecraft 1.21.1 + Fabric, 6 GB of memory (lower it under *Edit Instance → Settings → Java* on an 8 GB PC), auto-updates, and the server entry. The zip doesn't contain any mods. They're downloaded on every launch, so you never need to import again when the pack changes.
+
+Skip to [First-time settings](#5-first-time-settings-optional).
+
+### Manual way
+
+#### 1. Create the instance
 1. Prism → **Add Instance** → **Custom**.
 2. Name it `Cobble Crew`, pick Minecraft **1.21.1** (tick *Releases*).
 3. Under **Mod loader**, pick **Fabric** and version **0.20.1**. Click **OK**.
 
-### 2. Memory and Java
+#### 2. Memory and Java
 **Edit Instance → Settings → Java**:
 - Tick **Memory** and set *Maximum memory allocation* to **6144 MiB** (4096 MiB works on an 8 GB PC; don't go above half your RAM).
 - Java must be **21**. Prism usually downloads it automatically. If it complains, use **Java → Auto-detect / Download Java** and pick 21.
 
-### 3. Hook up auto-updates
+#### 3. Hook up auto-updates
 1. Download [`packwiz-installer-bootstrap.jar`](https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest).
 2. Right-click the instance → **Folder**, and open the `minecraft` (or `.minecraft`) folder, the one with `options.txt` after the first launch. Put the jar there.
 3. **Edit Instance → Settings → Custom Commands**: tick **Custom Commands** and set the **Pre-launch command** to:
@@ -40,7 +56,7 @@ You need [Prism Launcher](https://prismlauncher.org/) and a Minecraft account. T
 
 From then on, every launch checks this repo and pulls whatever changed.
 
-### 4. Join
+#### 4. Join
 **Multiplayer → Add Server** → `mining-rack.ts.passwd.dk` (port 25565 is the default). If it doesn't connect: is Tailscale running, and is the Cobblemon server the one currently running? (See *For the server*.)
 
 ### 5. First-time settings (optional)
@@ -116,6 +132,16 @@ mc-swap status
 The first start downloads Minecraft, Fabric and all the mods (a few minutes). Check with `podman logs -f minecraft-cobblemon` and wait for `Done (…)! For help, type "help"`.
 
 ---
+
+## The Prism import zip
+
+`prism/Cobble-Crew.zip` is built by `prism/build-instance.py` (instance.cfg, mmc-pack.json with Minecraft + Fabric from `pack.toml`, the packwiz bootstrap jar pinned by SHA-256, and servers.dat). `prism/` is in `.packwizignore`, so it is not part of the pack itself. **Rebuild and commit it** after changing the Fabric/Minecraft version in `pack.toml`, the server address or the memory default:
+
+```bash
+python3 prism/build-instance.py
+```
+
+Players who already imported keep their instance. Only the Fabric/Minecraft version would need changing by hand (Edit Instance → Version), or they re-import.
 
 ## Updating the pack
 

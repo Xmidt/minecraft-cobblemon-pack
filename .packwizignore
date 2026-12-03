@@ -3,3 +3,4 @@ CLAUDE.md
 .git/
 .gitignore
 server/
+prism/
