@@ -1,0 +1,13 @@
+name = "Cobble Crew"
+author = "Xmidt"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "5b0dd18759240eb25f08b624594e370c1faa19c0e6c51d094f2e30c35cbac637"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "1.21.1"

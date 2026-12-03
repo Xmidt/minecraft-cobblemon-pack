@@ -1,0 +1,13 @@
+name = "Asymmetric Battles API"
+filename = "asymmetricbattles-fabric-1.5.3+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sI88vVWl/versions/WVqZfEKv/asymmetricbattles-fabric-1.5.3%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "ba92f5ecf7c3b96fe21e97cd89693f3d568ef39d8e16941bc341f2ff9a8a32ee875a83ba865fa68182357e71507cb74e1ed22dae9f5894581279895aa49e1b5a"
+
+[update]
+[update.modrinth]
+mod-id = "sI88vVWl"
+version = "WVqZfEKv"

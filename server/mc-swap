@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Switch mining-rack between the two Minecraft servers that share port 25565.
+# Refuses to stop a server while players are online (owner rule).
+set -euo pipefail
+units=(brass-line cobblemon)
+svc(){ echo "minecraft-$1.service"; }
+running(){ systemctl --user is-active --quiet "$(svc "$1")"; }
+players(){ podman exec "minecraft-$1" rcon-cli list 2>/dev/null | sed -n 's/^There are \([0-9]*\) .*/\1/p'; }
+
+status(){ for u in "${units[@]}"; do
+  if running "$u"; then echo "$u: running ($(players "$u" || echo '?') players online)"; else echo "$u: stopped"; fi
+done; }
+
+target="${1:-status}"
+case "$target" in
+  status) status; exit 0 ;;
+  brass-line|cobblemon) ;;
+  *) echo "usage: mc-swap [status|brass-line|cobblemon]" >&2; exit 2 ;;
+esac
+
+if running "$target"; then echo "$target is already running."; exit 0; fi
+
+for u in "${units[@]}"; do
+  [ "$u" = "$target" ] && continue
+  running "$u" || continue
+  n="$(players "$u")"
+  if [ -z "$n" ]; then echo "Can't read the player count on $u (RCON). Not stopping it." >&2; exit 1; fi
+  if [ "$n" != 0 ]; then echo "$u has $n player(s) online. Not stopping it." >&2; podman exec "minecraft-$u" rcon-cli list; exit 1; fi
+  echo "Stopping $u (0 players)…"
+  systemctl --user stop "$(svc "$u")"
+done
+
+echo "Starting $target…"
+systemctl --user start "$(svc "$target")"
+echo "Started. Follow the log with: podman logs -f minecraft-$target   (wait for 'Done')"

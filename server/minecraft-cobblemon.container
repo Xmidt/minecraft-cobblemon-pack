@@ -1,0 +1,48 @@
+# Cobble Crew – Cobblemon server (Fabric 1.21.1), rootless Podman Quadlet on mining-rack.
+# Install: ~/.config/containers/systemd/minecraft-cobblemon.container, then `systemctl --user daemon-reload`.
+# Shares port 25565 with minecraft-brass-line: only one runs at a time. Switch with `mc-swap`.
+
+[Unit]
+Description=Minecraft Cobblemon server (Cobble Crew pack)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=minecraft-cobblemon
+Image=docker.io/itzg/minecraft-server:java21
+Volume=%h/Podman/minecraft-cobblemon:/data:Z
+PublishPort=25565:25565/tcp
+# Simple Voice Chat (UDP)
+PublishPort=24454:24454/udp
+
+Environment=EULA=TRUE
+Environment=TYPE=FABRIC
+Environment=VERSION=1.21.1
+Environment=FABRIC_LOADER_VERSION=0.20.1
+Environment=PACKWIZ_URL=https://raw.githubusercontent.com/Xmidt/minecraft-cobblemon-pack/main/pack.toml
+Environment=MEMORY=6G
+Environment=USE_AIKAR_FLAGS=true
+Environment=TZ=Europe/Copenhagen
+
+Environment="SERVER_NAME=Cobble Crew"
+Environment="MOTD=Cobble Crew - gotta catch 'em all"
+Environment=LEVEL=world
+Environment=MODE=survival
+Environment=DIFFICULTY=normal
+Environment=PVP=false
+Environment=SPAWN_PROTECTION=0
+Environment=VIEW_DISTANCE=10
+Environment=SIMULATION_DISTANCE=8
+Environment=MAX_PLAYERS=10
+Environment=OPS=Scooouuuty
+# Tailnet-only access (Headscale tag:game), whitelist off on purpose – same policy as Brass Line.
+Environment=ENABLE_WHITELIST=false
+
+Environment=ENABLE_RCON=true
+Environment=RCON_PORT=25575
+
+[Service]
+Restart=on-failure
+TimeoutStopSec=120
+
+# No [Install] section on purpose: Cobblemon is started by `mc-swap cobblemon`, not at boot.

@@ -1,0 +1,13 @@
+name = "OS Cobblemon Library"
+filename = "os-cobblemon-library-fabric-1.7.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8hdkMUPs/versions/sXVuSpGi/os-cobblemon-library-fabric-1.7.1.jar"
+hash-format = "sha512"
+hash = "24993698fc85e11ecfcbcad7b94015490fe50ae6e3ede117f2cf00a984dcc906ec835c1871aa81ecda0acd217fda41cbe600a3650c575ae856e138f57d58b45c"
+
+[update]
+[update.modrinth]
+mod-id = "8hdkMUPs"
+version = "sXVuSpGi"
