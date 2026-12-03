@@ -116,6 +116,11 @@ hash = "1f99171b8e23441d463e890f02b7f6c023043a66f73db5d630fb491e1621742d"
 metafile = true
 
 [[files]]
+file = "mods/controlify.pw.toml"
+hash = "f9237a04f1fc3b9b57cfb74fbd8ac64f6a5ce0fc9428ba5e174231dc0abf0a21"
+metafile = true
+
+[[files]]
 file = "mods/controlling.pw.toml"
 hash = "5b7c3628b06ad141b98458be2b2040ca493c93491e9b6217c7b93f9b5dc02e61"
 metafile = true
@@ -283,6 +288,11 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "73d1367d4abe99767382e71303cbf5cd0449f55c5ceb6a32f8d6c1c13536ead4"
+metafile = true
+
+[[files]]
+file = "mods/yacl.pw.toml"
+hash = "2ab187a31adbb396080cfd4b567cf22be203255228999c36eb6060e693b9b5fd"
 metafile = true
 
 [[files]]

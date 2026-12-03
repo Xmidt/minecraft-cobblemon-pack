@@ -63,6 +63,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 - **Shaders:** Options → Video Settings → Shader Packs → *Complementary Reimagined*. On older GPUs (GTX 970-class), keep shaders off or use the *Low* profile.
 - **Voice chat:** press **V** for the voice chat menu. Default is push-to-talk on **Caps Lock**. It works only on the server, not in single-player.
 - **Map:** **M** opens Xaero's World Map. The minimap is in the top-left corner.
+- **Controller:** plug in an Xbox/PlayStation/Switch controller and Controlify picks it up. The first time, it asks to download a small controller library (SDL); say yes. Settings: *Options → Controls → Controlify*. In Cobblemon battles, Battle Extras makes moves and Pokémon selectable with the controller too.
 - **Recipes:** JEI on the right side of your inventory. Click an item to see its recipe, press **U** to see what it's used in.
 
 ---
@@ -86,6 +87,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 | **Capture XP** *(server)* | Your team gets XP when you catch a wild Pokémon |
 | **Spawn Notification** *(server)* | Chat message when a shiny or legendary spawns near someone |
 | **SafePastures** *(server)* | Pastured Pokémon don't wander off or get hurt |
+| **Controlify** *(client)* | Controller support (Xbox, PlayStation, Switch, Steam Deck): menus, inventory, on-screen keyboard |
 | **Catch Indicator, Catch Rate Display, MoreCobblemonTweaks** *(client)* | Shows whether you've caught a species before, your live catch chance, and small UI improvements |
 
 ### Survival and multiplayer
@@ -102,7 +104,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 Sodium, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Iris + Complementary Reimagined (shaders), Mod Menu, Mouse Tweaks, Controlling.
 
 ### Libraries (pulled in automatically)
-Fabric API, Fabric Language Kotlin, Accessories, Architectury API, Asymmetric Battles API, Athena, Balm, Chipped, Cloth Config API, Forge Config API Port, GeckoLib, Lithostitched, MezzConfig, OS Cobblemon Library, owo-lib, Polymer, Resourceful Lib, Searchables, Text Placeholder API.
+Fabric API, Fabric Language Kotlin, Accessories, Architectury API, Asymmetric Battles API, Athena, Balm, Chipped, Cloth Config API, Forge Config API Port, GeckoLib, Lithostitched, MezzConfig, OS Cobblemon Library, owo-lib, Polymer, Resourceful Lib, Searchables, Text Placeholder API, YetAnotherConfigLib.
 
 `packwiz list -s client` / `packwiz list -s server` is the authoritative list. This README is the human summary.
 
@@ -160,7 +162,7 @@ Then switch the server off and on (0 players) and relaunch Prism.
 ## Known gotchas
 
 - **Cobblemon addons are tied to the Cobblemon version.** Many addons (Mega Showdown, Capture XP, Spawn Notification, Tim Core, TMCraft) have the Cobblemon version in their file name (`…+1.8.4…`). When Cobblemon updates, update those together and check every addon has a build for the new version **before** pushing.
-- **Side tags.** packwiz guesses `both` for many mods. Client-only mods (Sodium, Iris, UI mods) → `client`. Mods whose Modrinth page says *client: unsupported* → `server`. Everything with blocks, items, Pokémon or worldgen → `both`.
+- **Side tags.** packwiz guesses `both` for many mods. Client-only mods (Sodium, Iris, UI mods, **Controlify** and its YACL) → `client`. Controlify tagged `both` crashed the Brass Line server. Mods whose Modrinth page says *client: unsupported* → `server`. Everything with blocks, items, Pokémon or worldgen → `both`.
 - **Chipped needs Athena on both sides.** Athena looks client-only on Modrinth, but Chipped (pulled in by Legendary Monuments) hard-depends on it in `fabric.mod.json`, and Fabric enforces that on the server. Keep Athena on `both`.
 - **Betas on purpose:** Radical Cobblemon Trainers, its API, CobbleDollars and Open Parties and Claims have only beta builds for 1.21.1. They were picked anyway because they're in the most-played Cobblemon packs (e.g. COBBLEVERSE).
 - **Legendary Monuments 8.2 logs 4 loot-table errors** at startup (it refers to Cobblemon items that were renamed in 1.8). Those few dojo/tower chests have no loot. Harmless.
