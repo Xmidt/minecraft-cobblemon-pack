@@ -1,0 +1,15 @@
+# ~/.config/systemd/user/mc-boot.service on mining-rack
+# Starts the Minecraft server that ran last (mc-swap remembers it). None of the
+# minecraft-*.container quadlets has an [Install] section; this unit is the only boot hook.
+[Unit]
+Description=Start the last active Minecraft server (mc-swap boot)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.local/bin/mc-swap boot
+
+[Install]
+WantedBy=default.target

@@ -12,7 +12,10 @@ no tech/magic packs, no hostile-Pokémon mods (e.g. Fight or Flight), PvP off on
 goes live on the next server start / client launch. Never push a half-finished change.
 - Clients: Prism instance (Fabric 0.20.1) with packwiz-installer-bootstrap as pre-launch command.
 - Server: quadlet `server/minecraft-cobblemon.container` on mining-rack (itzg image, `PACKWIZ_URL`).
-  Shares port 25565 with Brass Line; `server/mc-swap` switches and refuses while players are online.
+  Shares port 25565 with The Brass Line and The Brass Workshop; `server/mc-swap` switches, refuses while
+  players are online and remembers the last server (`mc-boot.service` starts it at boot). `server/mc-control.py`
+  is the Home Assistant API (:8098). The Home Assistant config itself is not kept in this repo.
+  The deployed copies live in `~/.local/bin` and `~/.config/systemd/user` on mining-rack: keep both in step.
 
 ## Rules
 - Pin every mod by exact Modrinth version URL: `packwiz -y mr add https://modrinth.com/mod/<slug>/version/<id>`.

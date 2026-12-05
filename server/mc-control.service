@@ -1,0 +1,14 @@
+# ~/.config/systemd/user/mc-control.service on mining-rack
+# Status + switch API for Home Assistant (port 8098). Script: ~/.local/bin/mc-control
+[Unit]
+Description=mc-control: Minecraft server status and switch API (:8098)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/mc-control
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
