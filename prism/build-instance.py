@@ -51,8 +51,19 @@ OPTIONS = {
     "tutorialStep": "none",          # no tutorial toasts
     "skipMultiplayerWarnings": "true",
     "joinedFirstServer": "true",     # no 'online play' warning
+    "toggleSprint": "true",          # tap Ctrl once instead of holding it
+    "realmsNotifications": "false",  # no Realms advert on the title screen
+    "entityShadows": "false",        # the shader draws real shadows
 }
 SHADERS_ON = True
+# Complementary's Medium profile (copied from its shaders.properties, profile.MEDIUM).
+# Its own default is High; Medium runs on more PCs. Iris reads <shaderpack>.txt next to the zip.
+SHADER_OPTIONS = {
+    "SHADOW_QUALITY": "2", "shadowDistance": "128.0", "WATER_REFLECT_QUALITY": "2",
+    "BLOCK_REFLECT_QUALITY": "1", "LIGHTSHAFT_QUALI_DEFINE": "1", "SSAO_QUALI_DEFINE": "2",
+    "FXAA_DEFINE": "1", "DETAIL_QUALITY": "2", "CLOUD_QUALITY": "2", "ANISOTROPIC_FILTER": "0",
+    "COLORED_LIGHTING": "0", "WORLD_SPACE_REFLECTIONS": "-1", "ENTITY_SHADOW": "-1", "RAIN_PUDDLES": "0",
+}
 CONTROLLER_PACK = "cobble-crew-controller.zip"  # built from controller-pack/ into resourcepacks/, served by packwiz
 # Resource packs switched on in options.txt (last = top). Cobblemon's default-on packs are
 # listed so they stay on; ALWAYS_ENABLED mod packs are added by the game anyway.
@@ -143,12 +154,22 @@ def options_txt() -> str:
     return "\n".join(lines) + "\n"
 
 
-def iris_properties() -> str:
-    """Select the pack's shaderpack in Iris. The filename comes from shaderpacks/*.pw.toml."""
+def shaderpack_filename() -> str:
     tomls = sorted((ROOT / "shaderpacks").glob("*.pw.toml"))
     if len(tomls) != 1:
         raise SystemExit(f"expected exactly one shaderpack, found {len(tomls)}")
-    filename = tomllib.loads(tomls[0].read_text())["filename"]
+    return tomllib.loads(tomls[0].read_text())["filename"]
+
+
+def shader_options() -> str:
+    """Iris per-shaderpack settings: shaderpacks/<filename>.txt."""
+    print(f"shader settings: Complementary Medium profile ({len(SHADER_OPTIONS)} options)")
+    return "".join(f"{k}={v}\n" for k, v in SHADER_OPTIONS.items())
+
+
+def iris_properties() -> str:
+    """Select the pack's shaderpack in Iris. The filename comes from shaderpacks/*.pw.toml."""
+    filename = shaderpack_filename()
     print(f"iris.properties: shaderPack={filename}, enableShaders={str(SHADERS_ON).lower()}")
     return f"shaderPack={filename}\nenableShaders={str(SHADERS_ON).lower()}\n"
 
@@ -193,6 +214,7 @@ def main() -> None:
         z.writestr("minecraft/servers.dat", servers_dat())
         z.writestr("minecraft/options.txt", options_txt())
         z.writestr("minecraft/config/iris.properties", iris_properties())
+        z.writestr(f"minecraft/shaderpacks/{shaderpack_filename()}.txt", shader_options())
     OUT.write_bytes(buf.getvalue())
     print(f"wrote {OUT} ({len(buf.getvalue())} bytes): Minecraft {MC}, Fabric {FABRIC}")
 
