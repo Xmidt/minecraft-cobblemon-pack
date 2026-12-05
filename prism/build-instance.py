@@ -5,11 +5,12 @@ Prism: Add Instance -> Import -> paste the raw URL of the zip (or pick the file)
 The zip holds instance.cfg (memory, pre-launch packwiz command), mmc-pack.json
 (Minecraft 1.21.1 + Fabric loader), the packwiz bootstrap jar and a servers.dat
 with the server already in the multiplayer list, the instance icon
-(prism/cobblecrew.png, drawn by make-icon.py), plus an options.txt with the
+(prism/cobblecrew.png, drawn by make-icon.py), config/iris.properties with the
+pack's shaderpack selected, plus an options.txt with the
 Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
 bootstrap pulls them from pack.toml on every launch, so the zip rarely changes.
 
-options.txt only seeds NEW instances; players keep their own changes after that,
+options.txt and iris.properties only seed NEW instances; players keep their own changes after that,
 since packwiz never touches it.
 
 Rebuild after changing the loader version, memory, server address, pack URL or keymap:
@@ -34,6 +35,7 @@ SERVER_NAME = "Cobble Crew"
 ICON_KEY = "cobblecrew"  # Prism installs <ICON_KEY>.png from the zip root on import
 SERVER_ADDRESS = "mining-rack.ts.passwd.dk"
 MAX_MEM_MB = 6144
+SHADERS_ON = True  # Complementary Reimagined preselected and switched on (F6 toggles in game)
 MIN_MEM_MB = 2048
 LWJGL = "3.3.3"  # what Prism's meta suggests for Minecraft 1.21.1
 
@@ -114,6 +116,16 @@ def options_txt() -> str:
     return "\n".join(lines) + "\n"
 
 
+def iris_properties() -> str:
+    """Select the pack's shaderpack in Iris. The filename comes from shaderpacks/*.pw.toml."""
+    tomls = sorted((ROOT / "shaderpacks").glob("*.pw.toml"))
+    if len(tomls) != 1:
+        raise SystemExit(f"expected exactly one shaderpack, found {len(tomls)}")
+    filename = tomllib.loads(tomls[0].read_text())["filename"]
+    print(f"iris.properties: shaderPack={filename}, enableShaders={str(SHADERS_ON).lower()}")
+    return f"shaderPack={filename}\nenableShaders={str(SHADERS_ON).lower()}\n"
+
+
 def bootstrap() -> bytes:
     req = urllib.request.Request(BOOTSTRAP_URL, headers={"User-Agent": "cobble-crew-build"})
     data = urllib.request.urlopen(req).read()
@@ -133,6 +145,7 @@ def main() -> None:
         z.writestr("minecraft/packwiz-installer-bootstrap.jar", bootstrap())
         z.writestr("minecraft/servers.dat", servers_dat())
         z.writestr("minecraft/options.txt", options_txt())
+        z.writestr("minecraft/config/iris.properties", iris_properties())
     OUT.write_bytes(buf.getvalue())
     print(f"wrote {OUT} ({len(buf.getvalue())} bytes): Minecraft {MC}, Fabric {FABRIC}")
 

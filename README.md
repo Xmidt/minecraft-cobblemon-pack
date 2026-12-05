@@ -60,7 +60,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 **Multiplayer → Add Server** → `mining-rack.ts.passwd.dk` (port 25565 is the default). If it doesn't connect: is Tailscale running, and is the Cobblemon server the one currently running? (See *For the server*.)
 
 ### 5. First-time settings (optional)
-- **Shaders:** Options → Video Settings → Shader Packs → *Complementary Reimagined*. On older GPUs (GTX 970-class), keep shaders off or use the *Low* profile.
+- **Shaders:** the import zip selects *Complementary Reimagined* and switches it on. **F6** turns shaders on/off, **F7** opens the shader pack screen (profiles: pick *Low* there on weaker PCs). On older GPUs (GTX 970-class), keep shaders off.
 - **Voice chat:** no keys are bound (the pack's keymap leaves it out). Set your own under Options → Controls → Key Binds → Voice Chat if you want it. It works only on the server, not in single-player.
 - **Map:** **M** opens Xaero's World Map. The minimap is in the top-left corner.
 - **Keys:** the import zip comes with the Cobble Crew keymap: every mod key has its own key, nothing is bound twice. Pokémon: **R** send out, **Z/X** previous/next party Pokémon, **C** summary, **V** PokéNav, **G** ball odds, **J** battle log, **K** Cobblebase settings (jobs are assigned by right-clicking a Pasture Block → Cobblebase). Map: **M** map, **I** big minimap, **B** new waypoint, **U** waypoints. **H** accessories, **L** trainer progress (advancements), **F6/F7** shaders. Full list: `prism/keybinds.json`. It only seeds a new instance; change keys freely afterwards (Options → Controls → Key Binds, Controlling adds search). Already imported before the keymap existed? Re-import the zip, or set the keys by hand.
