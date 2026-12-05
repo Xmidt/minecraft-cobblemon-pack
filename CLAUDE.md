@@ -43,3 +43,6 @@ on in options.txt `resourcePacks`. After editing it: run the build, then `packwi
    -e SERVER_PORT=25599 itzg/minecraft-server:java21` and wait for `Done`.
    Expected noise: 4 `Couldn't parse element … legendarymonuments` loot-table errors, "No data fixer" errors,
    ClassNotFound warnings from optional compat mixins.
+
+## Controls cheat sheets
+`controls/` holds the keyboard and controller maps for players (`cobble-crew-controls.svg/.pdf`, `cobble-crew-controller.svg/.pdf`). The entries in `controls/build.py` are written by hand: keep them in step with `prism/keybinds.json` and `controller-pack/`, then run `python3 -I controls/build.py` (PDFs need ImageMagick `magick`). `keyboard.py`/`controller.py` only draw. `controls/` is in `.packwizignore`.
