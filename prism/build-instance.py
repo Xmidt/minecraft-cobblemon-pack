@@ -6,8 +6,9 @@ The zip holds instance.cfg (memory, pre-launch packwiz command), mmc-pack.json
 (Minecraft 1.21.1 + Fabric loader), the packwiz bootstrap jar and a servers.dat
 with the server already in the multiplayer list, the instance icon
 (prism/cobblecrew.png, drawn by make-icon.py), config/iris.properties with the
-pack's shaderpack selected, plus an options.txt with the
-Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
+pack's shaderpack selected, plus an options.txt with
+starter settings (OPTIONS: fullscreen, render distance, no first-launch screens…)
+and the Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
 bootstrap pulls them from pack.toml on every launch, so the zip rarely changes.
 
 options.txt and iris.properties only seed NEW instances; players keep their own changes after that,
@@ -35,6 +36,22 @@ SERVER_NAME = "Cobble Crew"
 ICON_KEY = "cobblecrew"  # Prism installs <ICON_KEY>.png from the zip root on import
 SERVER_ADDRESS = "mining-rack.ts.passwd.dk"
 MAX_MEM_MB = 6144
+WINDOW_W, WINDOW_H = 1600, 900  # window size when not fullscreen (Prism sets it at launch)
+# Minecraft options seeded into options.txt next to the keymap (new instances only).
+OPTIONS = {
+    "fullscreen": "true",            # F11 toggles
+    "renderDistance": "10",          # balanced with shaders on
+    "simulationDistance": "8",       # the server caps it anyway
+    "maxFps": "120",
+    "enableVsync": "false",          # maxFps already caps; less input lag
+    "guiScale": "0",                 # auto
+    "autoJump": "false",
+    "narrator": "0",                 # off: Ctrl+B turns it on by accident
+    "onboardAccessibility": "false", # skip the first-launch accessibility screen
+    "tutorialStep": "none",          # no tutorial toasts
+    "skipMultiplayerWarnings": "true",
+    "joinedFirstServer": "true",     # no 'online play' warning
+}
 SHADERS_ON = True  # Complementary Reimagined preselected and switched on (F6 toggles in game)
 MIN_MEM_MB = 2048
 LWJGL = "3.3.3"  # what Prism's meta suggests for Minecraft 1.21.1
@@ -60,6 +77,10 @@ def instance_cfg() -> str:
         f"iconKey={ICON_KEY}",
         "OverrideCommands=true",
         f"PreLaunchCommand={cmd}",
+        "OverrideWindow=true",
+        "LaunchMaximized=false",
+        f"MinecraftWinWidth={WINDOW_W}",
+        f"MinecraftWinHeight={WINDOW_H}",
         "OverrideMemory=true",
         f"MaxMemAlloc={MAX_MEM_MB}",
         f"MinMemAlloc={MIN_MEM_MB}",
@@ -97,10 +118,10 @@ def servers_dat() -> bytes:
 
 
 def options_txt() -> str:
-    """Keybinds only; Minecraft fills in every other option with its default."""
+    """OPTIONS plus the keymap; Minecraft fills in every other option with its default."""
     km = json.loads((ROOT / "prism" / "keybinds.json").read_text())
     seen: dict[str, str] = {}
-    lines = [f"version:{km['data_version']}"]
+    lines = [f"version:{km['data_version']}"] + [f"{k}:{v}" for k, v in OPTIONS.items()]
     for group in km["groups"]:
         for b in group["binds"]:
             key = b["key"] or "key.keyboard.unknown"
@@ -112,7 +133,7 @@ def options_txt() -> str:
     ids = [l.split(":")[0] for l in lines]
     if len(ids) != len(set(ids)):
         raise SystemExit("keybind listed twice in keybinds.json")
-    print(f"options.txt: {len(lines) - 1} keybinds, {len(seen)} bound, no double binds")
+    print(f"options.txt: {len(OPTIONS)} settings, {len(lines) - 1 - len(OPTIONS)} keybinds, {len(seen)} bound, no double binds")
     return "\n".join(lines) + "\n"
 
 
