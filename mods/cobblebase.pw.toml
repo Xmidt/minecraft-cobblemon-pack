@@ -1,0 +1,13 @@
+name = "Cobblebase"
+filename = "cobblebase-fabric-2.0.1+1.8.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kPojQdms/versions/cY96xSvr/cobblebase-fabric-2.0.1%2B1.8.0.jar"
+hash-format = "sha512"
+hash = "eefb315945e2c5a258e1bc48bf0d152ca3b916dafc31c5b4d19a0caf5c569955638dd8b06ff93e7c0f2a40e79bed34c3e33c364821703743d6accf1c8b33d07c"
+
+[update]
+[update.modrinth]
+mod-id = "kPojQdms"
+version = "cY96xSvr"

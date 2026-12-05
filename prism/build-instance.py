@@ -4,10 +4,14 @@
 Prism: Add Instance -> Import -> paste the raw URL of the zip (or pick the file).
 The zip holds instance.cfg (memory, pre-launch packwiz command), mmc-pack.json
 (Minecraft 1.21.1 + Fabric loader), the packwiz bootstrap jar and a servers.dat
-with the server already in the multiplayer list. Mods are NOT in the zip: the
+with the server already in the multiplayer list, plus an options.txt with the
+Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
 bootstrap pulls them from pack.toml on every launch, so the zip rarely changes.
 
-Rebuild after changing the loader version, memory, server address or pack URL:
+options.txt only seeds NEW instances; players keep their own changes after that,
+since packwiz never touches it.
+
+Rebuild after changing the loader version, memory, server address, pack URL or keymap:
     python3 prism/build-instance.py
 """
 import hashlib
@@ -86,6 +90,26 @@ def servers_dat() -> bytes:
     return b"\x0a" + nbt_string("") + servers + b"\x00"
 
 
+def options_txt() -> str:
+    """Keybinds only; Minecraft fills in every other option with its default."""
+    km = json.loads((ROOT / "prism" / "keybinds.json").read_text())
+    seen: dict[str, str] = {}
+    lines = [f"version:{km['data_version']}"]
+    for group in km["groups"]:
+        for b in group["binds"]:
+            key = b["key"] or "key.keyboard.unknown"
+            if b["key"]:
+                if key in seen:
+                    raise SystemExit(f"double bind: {key} -> {seen[key]} and {b['id']}")
+                seen[key] = b["id"]
+            lines.append(f"key_{b['id']}:{key}")
+    ids = [l.split(":")[0] for l in lines]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("keybind listed twice in keybinds.json")
+    print(f"options.txt: {len(lines) - 1} keybinds, {len(seen)} bound, no double binds")
+    return "\n".join(lines) + "\n"
+
+
 def bootstrap() -> bytes:
     req = urllib.request.Request(BOOTSTRAP_URL, headers={"User-Agent": "cobble-crew-build"})
     data = urllib.request.urlopen(req).read()
@@ -103,6 +127,7 @@ def main() -> None:
         z.writestr("mmc-pack.json", mmc_pack())
         z.writestr("minecraft/packwiz-installer-bootstrap.jar", bootstrap())
         z.writestr("minecraft/servers.dat", servers_dat())
+        z.writestr("minecraft/options.txt", options_txt())
     OUT.write_bytes(buf.getvalue())
     print(f"wrote {OUT} ({len(buf.getvalue())} bytes): Minecraft {MC}, Fabric {FABRIC}")
 

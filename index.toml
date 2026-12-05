@@ -51,6 +51,11 @@ hash = "446c173c87b7908daee86b0dee89c6b628c77beb7a0bc091ff5252b7c0062080"
 metafile = true
 
 [[files]]
+file = "mods/cobblebase.pw.toml"
+hash = "e14fd92477403a2c97c4e9be75cb65ac68419187f110621a028d7a6171ca9a1c"
+metafile = true
+
+[[files]]
 file = "mods/cobbledollars.pw.toml"
 hash = "b61d3783e85f963d6235bf86e0d09a3f9e0030634654b07327600ca6b939d627"
 metafile = true

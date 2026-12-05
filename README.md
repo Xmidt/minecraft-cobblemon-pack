@@ -61,8 +61,9 @@ From then on, every launch checks this repo and pulls whatever changed.
 
 ### 5. First-time settings (optional)
 - **Shaders:** Options → Video Settings → Shader Packs → *Complementary Reimagined*. On older GPUs (GTX 970-class), keep shaders off or use the *Low* profile.
-- **Voice chat:** press **V** for the voice chat menu. Default is push-to-talk on **Caps Lock**. It works only on the server, not in single-player.
+- **Voice chat:** no keys are bound (the pack's keymap leaves it out). Set your own under Options → Controls → Key Binds → Voice Chat if you want it. It works only on the server, not in single-player.
 - **Map:** **M** opens Xaero's World Map. The minimap is in the top-left corner.
+- **Keys:** the import zip comes with the Cobble Crew keymap: every mod key has its own key, nothing is bound twice. Pokémon: **R** send out, **Z/X** previous/next party Pokémon, **C** summary, **V** PokéNav, **G** ball odds, **J** battle log, **K** Cobblebase settings (jobs are assigned by right-clicking a Pasture Block → Cobblebase). Map: **M** map, **I** big minimap, **B** new waypoint, **U** waypoints. **H** accessories, **L** trainer progress (advancements), **F6/F7** shaders. Full list: `prism/keybinds.json`. It only seeds a new instance; change keys freely afterwards (Options → Controls → Key Binds, Controlling adds search). Already imported before the keymap existed? Re-import the zip, or set the keys by hand.
 - **Controller:** plug in an Xbox/PlayStation/Switch controller and Controlify picks it up. The first time, it asks to download a small controller library (SDL); say yes. Settings: *Options → Controls → Controlify*. In Cobblemon battles, Battle Extras makes moves and Pokémon selectable with the controller too.
 - **Recipes:** JEI on the right side of your inventory. Click an item to see its recipe, press **U** to see what it's used in.
 
@@ -83,6 +84,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 | **Cobblemon Additions** | Pokémon-themed village variants |
 | **PokéNav** | A Poké Navigator item to track and find specific Pokémon nearby |
 | **Pasture Loot** | Pokémon in a pasture now and then drop items |
+| **Cobblebase** | Palworld-style base: give your Pokémon jobs (mining, harvesting, fishing, crafting helpers) and they gather resources for you |
 | **Battle Extras** | Battle UI improvements and keyboard/controller navigation in battles |
 | **Capture XP** *(server)* | Your team gets XP when you catch a wild Pokémon |
 | **Spawn Notification** *(server)* | Chat message when a shiny or legendary spawns near someone |

@@ -1,0 +1,162 @@
+{
+  "_about": "Cobble Crew default keymap. build-instance.py writes it into minecraft/options.txt in the Prism import zip; the keyboard cheat sheet is drawn from the same list. Keys are Minecraft key names (key.keyboard.*, key.mouse.*); null = unbound. Every binding of every mod in the pack is listed so nothing is left on a clashing default. Rebuild the zip after editing: python3 prism/build-instance.py",
+  "data_version": 3955,
+  "groups": [
+    {
+      "name": "Movement",
+      "binds": [
+        {"id": "key.forward", "key": "key.keyboard.w", "label": "Walk forward"},
+        {"id": "key.left", "key": "key.keyboard.a", "label": "Strafe left"},
+        {"id": "key.back", "key": "key.keyboard.s", "label": "Walk back"},
+        {"id": "key.right", "key": "key.keyboard.d", "label": "Strafe right"},
+        {"id": "key.jump", "key": "key.keyboard.space", "label": "Jump"},
+        {"id": "key.sneak", "key": "key.keyboard.left.shift", "label": "Sneak"},
+        {"id": "key.sprint", "key": "key.keyboard.left.control", "label": "Sprint"}
+      ]
+    },
+    {
+      "name": "Gameplay",
+      "binds": [
+        {"id": "key.attack", "key": "key.mouse.left", "label": "Attack / mine"},
+        {"id": "key.use", "key": "key.mouse.right", "label": "Use / place / throw Poké Ball"},
+        {"id": "key.pickItem", "key": "key.mouse.middle", "label": "Pick block"},
+        {"id": "key.inventory", "key": "key.keyboard.e", "label": "Inventory"},
+        {"id": "key.drop", "key": "key.keyboard.q", "label": "Drop item"},
+        {"id": "key.swapOffhand", "key": "key.keyboard.f", "label": "Swap to off-hand"},
+        {"id": "key.hotbar.1", "key": "key.keyboard.1", "label": "Hotbar 1"},
+        {"id": "key.hotbar.2", "key": "key.keyboard.2", "label": "Hotbar 2"},
+        {"id": "key.hotbar.3", "key": "key.keyboard.3", "label": "Hotbar 3"},
+        {"id": "key.hotbar.4", "key": "key.keyboard.4", "label": "Hotbar 4"},
+        {"id": "key.hotbar.5", "key": "key.keyboard.5", "label": "Hotbar 5"},
+        {"id": "key.hotbar.6", "key": "key.keyboard.6", "label": "Hotbar 6"},
+        {"id": "key.hotbar.7", "key": "key.keyboard.7", "label": "Hotbar 7"},
+        {"id": "key.hotbar.8", "key": "key.keyboard.8", "label": "Hotbar 8"},
+        {"id": "key.hotbar.9", "key": "key.keyboard.9", "label": "Hotbar 9"},
+        {"id": "key.saveToolbarActivator", "key": null, "label": "Save hotbar (creative only)", "note": "Unbound: frees X/C for Pokémon"},
+        {"id": "key.loadToolbarActivator", "key": null, "label": "Load hotbar (creative only)", "note": "Unbound: frees X/C for Pokémon"}
+      ]
+    },
+    {
+      "name": "Pokémon",
+      "binds": [
+        {"id": "key.cobblemon.throwpartypokemon", "key": "key.keyboard.r", "label": "Send out / call back Pokémon", "short": "Send out"},
+        {"id": "key.cobblemon.upshiftparty", "key": "key.keyboard.z", "label": "Select previous party Pokémon", "short": "Party ▲"},
+        {"id": "key.cobblemon.downshiftparty", "key": "key.keyboard.x", "label": "Select next party Pokémon", "short": "Party ▼"},
+        {"id": "key.cobblemon.summary", "key": "key.keyboard.c", "label": "Pokémon summary (party)", "short": "Summary"},
+        {"id": "key.cobblemon.pokenavigator", "key": "key.keyboard.v", "label": "PokéNav", "short": "PokéNav"},
+        {"id": "key.cobblemon.hideparty", "key": "key.keyboard.o", "label": "Hide party overlay", "short": "Hide party"},
+        {"id": "key.cobblemon.ridingfreelook", "key": "key.keyboard.left.alt", "label": "Look around while riding (hold)", "short": "Ride look"},
+        {"id": "key.catchrate.show_comparison", "key": "key.keyboard.g", "label": "Compare Poké Ball catch rates", "short": "Ball odds"},
+        {"id": "key.cobblemon-battle-extras.battle_logs", "key": "key.keyboard.j", "label": "Battle log", "short": "Battle log"},
+        {"id": "key.cobblebase.settings", "key": "key.keyboard.k", "label": "Cobblebase settings (jobs are set on the Pasture Block)", "short": "Base ⚙"},
+        {"id": "key.cobblemonraiddens.accept", "key": "key.keyboard.y", "label": "Raid: accept (Yes)", "short": "Raid yes"},
+        {"id": "key.cobblemonraiddens.deny", "key": "key.keyboard.n", "label": "Raid: decline (No)", "short": "Raid no"},
+        {"id": "key.cobblemonraiddens.mouse", "key": "key.keyboard.grave.accent", "label": "Raid: show mouse cursor", "short": "Raid mouse"}
+      ]
+    },
+    {
+      "name": "Map and waypoints",
+      "binds": [
+        {"id": "gui.xaero_open_map", "key": "key.keyboard.m", "label": "World map", "short": "Map"},
+        {"id": "gui.xaero_enlarge_map", "key": "key.keyboard.i", "label": "Enlarge minimap (hold)", "short": "Big minimap"},
+        {"id": "gui.xaero_new_waypoint", "key": "key.keyboard.b", "label": "New waypoint here", "short": "+ Waypoint"},
+        {"id": "gui.xaero_waypoints_key", "key": "key.keyboard.u", "label": "Waypoint list", "short": "Waypoints"},
+        {"id": "gui.xaero_instant_waypoint", "key": "key.keyboard.keypad.enter", "label": "Instant waypoint (no menu)"},
+        {"id": "gui.xaero_minimap_settings", "key": "key.keyboard.left.bracket", "label": "Minimap settings", "short": "Minimap ⚙"},
+        {"id": "gui.xaero_open_settings", "key": "key.keyboard.right.bracket", "label": "World map settings", "short": "Map ⚙"},
+        {"id": "gui.xaero_quick_confirm", "key": "key.keyboard.right.shift", "label": "Quick confirm (in map menus)"},
+        {"id": "gui.xaero_zoom_in", "key": null, "label": "Minimap zoom in"},
+        {"id": "gui.xaero_zoom_out", "key": null, "label": "Minimap zoom out"},
+        {"id": "gui.xaero_toggle_map", "key": null, "label": "Toggle minimap"},
+        {"id": "gui.xaero_toggle_waypoints", "key": null, "label": "Toggle waypoints"},
+        {"id": "gui.xaero_toggle_map_waypoints", "key": null, "label": "Toggle waypoints on minimap"},
+        {"id": "gui.xaero_toggle_slime", "key": null, "label": "Toggle slime chunks"},
+        {"id": "gui.xaero_toggle_grid", "key": null, "label": "Toggle grid"},
+        {"id": "gui.xaero_switch_waypoint_set", "key": null, "label": "Switch waypoint set"},
+        {"id": "gui.xaero_display_all_sets", "key": null, "label": "Display all waypoint sets"},
+        {"id": "gui.xaero_toggle_light_overlay", "key": null, "label": "Toggle light overlay"},
+        {"id": "gui.xaero_toggle_entity_radar", "key": null, "label": "Toggle entity radar"},
+        {"id": "gui.xaero_reverse_entity_radar", "key": null, "label": "Reverse entity radar"},
+        {"id": "gui.xaero_toggle_manual_cave_mode", "key": null, "label": "Toggle cave mode"},
+        {"id": "gui.xaero_alternative_list_players", "key": null, "label": "Alternative player list"},
+        {"id": "gui.xaero_toggle_tracked_players_on_map", "key": null, "label": "Tracked players on minimap"},
+        {"id": "gui.xaero_toggle_tracked_players_in_world", "key": null, "label": "Tracked players in world"},
+        {"id": "gui.xaero_toggle_pac_chunk_claims", "key": null, "label": "Toggle claim overlay"},
+        {"id": "gui.xaero_minimap_server_profiles", "key": null, "label": "Minimap server profiles"},
+        {"id": "gui.xaero_toggle_tracked_players", "key": null, "label": "World map tracked players"},
+        {"id": "gui.xaero_world_map_server_settings", "key": null, "label": "World map server settings"},
+        {"id": "gui.xaero_map_zoom_in", "key": null, "label": "World map zoom in"},
+        {"id": "gui.xaero_map_zoom_out", "key": null, "label": "World map zoom out"},
+        {"id": "gui.xaero_toggle_dimension", "key": null, "label": "World map dimension"}
+      ]
+    },
+    {
+      "name": "Friends and base",
+      "binds": [
+        {"id": "key.playerlist", "key": "key.keyboard.tab", "label": "Player list (hold)"},
+        {"id": "key.chat", "key": "key.keyboard.t", "label": "Chat", "short": "Chat"},
+        {"id": "key.command", "key": "key.keyboard.slash", "label": "Command"},
+        {"id": "key.socialInteractions", "key": "key.keyboard.p", "label": "Social (hide/mute players)", "short": "Social"},
+        {"id": "gui.xaero_pac_key_open_menu", "key": "key.keyboard.apostrophe", "label": "Land claims menu", "short": "Claims"},
+        {"id": "gui.xaero_pac_key_open_party_screen", "key": "key.keyboard.semicolon", "label": "Party (team) screen", "short": "Party"},
+        {"id": "accessories.key.open_accessories_screen", "key": "key.keyboard.h", "label": "Accessories", "short": "Accessories"},
+        {"id": "key.advancements", "key": "key.keyboard.l", "label": "Advancements (trainer progress)", "short": "Progress"}
+      ]
+    },
+    {
+      "name": "Screen and settings",
+      "binds": [
+        {"id": "key.screenshot", "key": "key.keyboard.f2", "label": "Screenshot"},
+        {"id": "key.togglePerspective", "key": "key.keyboard.f5", "label": "Camera view (1st/3rd)"},
+        {"id": "key.fullscreen", "key": "key.keyboard.f11", "label": "Fullscreen"},
+        {"id": "key.smoothCamera", "key": null, "label": "Cinematic camera"},
+        {"id": "key.spectatorOutlines", "key": null, "label": "Spectator outlines"},
+        {"id": "iris.keybind.toggleShaders", "key": "key.keyboard.f6", "label": "Shaders on/off"},
+        {"id": "iris.keybind.shaderPackSelection", "key": "key.keyboard.f7", "label": "Shader packs"},
+        {"id": "key.catchrate.toggle_hud", "key": "key.keyboard.f8", "label": "Catch-rate HUD on/off"},
+        {"id": "key.more_cobblemon_tweaks.open_config", "key": "key.keyboard.f9", "label": "Cobblemon tweaks settings"},
+        {"id": "iris.keybind.reload", "key": null, "label": "Reload shaders (dev)"},
+        {"id": "iris.keybind.wireframe", "key": null, "label": "Wireframe (dev)"},
+        {"id": "key.modmenu.open_menu", "key": null, "label": "Mod menu (also on the title screen)"},
+        {"id": "key.catchindicator.open_config", "key": null, "label": "Catch indicator settings"},
+        {"id": "key.catchrate.reset_position", "key": null, "label": "Catch-rate HUD: reset position"},
+        {"id": "key.catchrate.move_up", "key": null, "label": "Catch-rate HUD: move up"},
+        {"id": "key.catchrate.move_down", "key": null, "label": "Catch-rate HUD: move down"},
+        {"id": "key.catchrate.move_left", "key": null, "label": "Catch-rate HUD: move left"},
+        {"id": "key.catchrate.move_right", "key": null, "label": "Catch-rate HUD: move right"},
+        {"id": "key.catchrate.cycle_anchor", "key": null, "label": "Catch-rate HUD: cycle anchor"},
+        {"id": "key.jade.config", "key": "key.keyboard.keypad.0", "label": "Jade settings"},
+        {"id": "key.jade.show_overlay", "key": "key.keyboard.keypad.1", "label": "Jade tooltip on/off"},
+        {"id": "key.jade.toggle_liquid", "key": "key.keyboard.keypad.2", "label": "Jade: show fluids"},
+        {"id": "key.jade.show_recipes", "key": "key.keyboard.keypad.3", "label": "Jade: recipes of looked-at block"},
+        {"id": "key.jade.show_uses", "key": "key.keyboard.keypad.4", "label": "Jade: uses of looked-at block"},
+        {"id": "key.jade.narrate", "key": null, "label": "Jade: read aloud"},
+        {"id": "key.entityculling.toggle", "key": null, "label": "Entity culling (dev)"},
+        {"id": "key.entityculling.toggleBoxes", "key": null, "label": "Entity culling boxes (dev)"}
+      ]
+    },
+    {
+      "name": "Unbound on purpose",
+      "binds": [
+        {"id": "key.push_to_talk", "key": null, "label": "Voice chat: push to talk"},
+        {"id": "key.whisper", "key": null, "label": "Voice chat: whisper"},
+        {"id": "key.mute_microphone", "key": null, "label": "Voice chat: mute"},
+        {"id": "key.disable_voice_chat", "key": null, "label": "Voice chat: disable"},
+        {"id": "key.hide_icons", "key": null, "label": "Voice chat: hide icons"},
+        {"id": "key.voice_chat", "key": null, "label": "Voice chat: menu"},
+        {"id": "key.voice_chat_settings", "key": null, "label": "Voice chat: settings"},
+        {"id": "key.voice_chat_group", "key": null, "label": "Voice chat: groups"},
+        {"id": "key.voice_chat_toggle_recording", "key": null, "label": "Voice chat: recording"},
+        {"id": "key.voice_chat_adjust_volumes", "key": null, "label": "Voice chat: volumes"},
+        {"id": "key.cobblemon.printmodelsettings", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.scaleportraitdown", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.scaleportraitup", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.toggleridingstatsgui", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.translateportraitdown", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.translateportraitleft", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.translateportraitright", "key": null, "label": "Cobblemon debug"},
+        {"id": "key.cobblemon.translateportraitup", "key": null, "label": "Cobblemon debug"}
+      ]
+    }
+  ]
+}
