@@ -4,7 +4,8 @@
 Prism: Add Instance -> Import -> paste the raw URL of the zip (or pick the file).
 The zip holds instance.cfg (memory, pre-launch packwiz command), mmc-pack.json
 (Minecraft 1.21.1 + Fabric loader), the packwiz bootstrap jar and a servers.dat
-with the server already in the multiplayer list, plus an options.txt with the
+with the server already in the multiplayer list, the instance icon
+(prism/cobblecrew.png, drawn by make-icon.py), plus an options.txt with the
 Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
 bootstrap pulls them from pack.toml on every launch, so the zip rarely changes.
 
@@ -27,8 +28,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "prism" / "Cobble-Crew.zip"
 
 NAME = "Cobble Crew"
+ICON_KEY = "cobblecrew"  # Prism installs <ICON_KEY>.png from the zip root on import
 PACK_URL = "https://raw.githubusercontent.com/Xmidt/minecraft-cobblemon-pack/main/pack.toml"
 SERVER_NAME = "Cobble Crew"
+ICON_KEY = "cobblecrew"  # Prism installs <ICON_KEY>.png from the zip root on import
 SERVER_ADDRESS = "mining-rack.ts.passwd.dk"
 MAX_MEM_MB = 6144
 MIN_MEM_MB = 2048
@@ -52,6 +55,7 @@ def instance_cfg() -> str:
         "ConfigVersion=1.3",
         "InstanceType=OneSix",
         f"name={NAME}",
+        f"iconKey={ICON_KEY}",
         "OverrideCommands=true",
         f"PreLaunchCommand={cmd}",
         "OverrideMemory=true",
@@ -125,6 +129,7 @@ def main() -> None:
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("instance.cfg", instance_cfg())
         z.writestr("mmc-pack.json", mmc_pack())
+        z.write(ROOT / "prism" / f"{ICON_KEY}.png", f"{ICON_KEY}.png")
         z.writestr("minecraft/packwiz-installer-bootstrap.jar", bootstrap())
         z.writestr("minecraft/servers.dat", servers_dat())
         z.writestr("minecraft/options.txt", options_txt())
