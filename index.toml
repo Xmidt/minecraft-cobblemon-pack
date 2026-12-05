@@ -301,6 +301,10 @@ hash = "2ab187a31adbb396080cfd4b567cf22be203255228999c36eb6060e693b9b5fd"
 metafile = true
 
 [[files]]
+file = "resourcepacks/cobble-crew-controller.zip"
+hash = "11d42485285102bdebdea60541af12dd25c0e6deded89ed3c9f1a595c01d0190"
+
+[[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
 hash = "5c17de8161b06a10dbd8e59645e7d7edfc583054009b5a787086d5f4fb1a77f1"
 metafile = true

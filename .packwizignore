@@ -4,3 +4,4 @@ CLAUDE.md
 .gitignore
 server/
 prism/
+controller-pack/

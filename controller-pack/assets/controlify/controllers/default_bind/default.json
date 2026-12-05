@@ -1,0 +1,28 @@
+{
+  "defaults": {
+    "fabric-key-binding-api-v1:key.cobblemon.throwpartypokemon": {
+      "button": "controlify:button/east"
+    },
+    "fabric-key-binding-api-v1:key.cobblemon.upshiftparty": {
+      "button": "controlify:button/dpad_up"
+    },
+    "fabric-key-binding-api-v1:key.cobblemon.downshiftparty": {
+      "button": "controlify:button/dpad_down"
+    },
+    "controlify:drop": {
+      "button": "controlify:button/dpad_left"
+    },
+    "controlify:open_chat": {
+      "type": "empty"
+    },
+    "controlify:pick_block": {
+      "type": "empty"
+    },
+    "controlify:change_perspective": {
+      "type": "empty"
+    },
+    "fabric-key-binding-api-v1:gui.xaero_open_map": {
+      "button": "controlify:button/back"
+    }
+  }
+}

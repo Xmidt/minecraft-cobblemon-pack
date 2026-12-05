@@ -1,0 +1,16 @@
+{
+  "input": {
+    "radial_menu": {
+      "actions": [
+        "fabric-key-binding-api-v1:key.cobblemon.summary",
+        "fabric-key-binding-api-v1:key.cobblemon.pokenavigator",
+        "fabric-key-binding-api-v1:gui.xaero_new_waypoint",
+        "fabric-key-binding-api-v1:key.catchrate.show_comparison",
+        "fabric-key-binding-api-v1:key.cobblemon-battle-extras.battle_logs",
+        "controlify:open_chat",
+        "controlify:change_perspective",
+        "controlify:pick_block"
+      ]
+    }
+  }
+}

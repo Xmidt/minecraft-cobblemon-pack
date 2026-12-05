@@ -5,7 +5,7 @@ Prism: Add Instance -> Import -> paste the raw URL of the zip (or pick the file)
 The zip holds instance.cfg (memory, pre-launch packwiz command), mmc-pack.json
 (Minecraft 1.21.1 + Fabric loader), the packwiz bootstrap jar and a servers.dat
 with the server already in the multiplayer list, the instance icon
-(prism/cobblecrew.png, drawn by make-icon.py), config/iris.properties with the
+(prism/cobblecrew.png, 256x256 with transparency), config/iris.properties with the
 pack's shaderpack selected, plus an options.txt with
 starter settings (OPTIONS: fullscreen, render distance, no first-launch screens…)
 and the Cobble Crew keymap (prism/keybinds.json, no double binds). Mods are NOT in the zip: the
@@ -52,7 +52,12 @@ OPTIONS = {
     "skipMultiplayerWarnings": "true",
     "joinedFirstServer": "true",     # no 'online play' warning
 }
-SHADERS_ON = True  # Complementary Reimagined preselected and switched on (F6 toggles in game)
+SHADERS_ON = True
+CONTROLLER_PACK = "cobble-crew-controller.zip"  # built from controller-pack/ into resourcepacks/, served by packwiz
+# Resource packs switched on in options.txt (last = top). Cobblemon's default-on packs are
+# listed so they stay on; ALWAYS_ENABLED mod packs are added by the game anyway.
+RESOURCE_PACKS = ["vanilla", "fabric", "cobblemon:gyaradosjump", "cobblemon:regionbiasforms",
+                  f"file/{CONTROLLER_PACK}"]  # Complementary Reimagined preselected and switched on (F6 toggles in game)
 MIN_MEM_MB = 2048
 LWJGL = "3.3.3"  # what Prism's meta suggests for Minecraft 1.21.1
 
@@ -122,6 +127,7 @@ def options_txt() -> str:
     km = json.loads((ROOT / "prism" / "keybinds.json").read_text())
     seen: dict[str, str] = {}
     lines = [f"version:{km['data_version']}"] + [f"{k}:{v}" for k, v in OPTIONS.items()]
+    lines.append("resourcePacks:" + json.dumps(RESOURCE_PACKS, separators=(",", ":")))
     for group in km["groups"]:
         for b in group["binds"]:
             key = b["key"] or "key.keyboard.unknown"
@@ -133,7 +139,7 @@ def options_txt() -> str:
     ids = [l.split(":")[0] for l in lines]
     if len(ids) != len(set(ids)):
         raise SystemExit("keybind listed twice in keybinds.json")
-    print(f"options.txt: {len(OPTIONS)} settings, {len(lines) - 1 - len(OPTIONS)} keybinds, {len(seen)} bound, no double binds")
+    print(f"options.txt: {len(OPTIONS) + 1} settings, {len(lines) - 2 - len(OPTIONS)} keybinds, {len(seen)} bound, no double binds")
     return "\n".join(lines) + "\n"
 
 
@@ -147,6 +153,25 @@ def iris_properties() -> str:
     return f"shaderPack={filename}\nenableShaders={str(SHADERS_ON).lower()}\n"
 
 
+def controller_pack() -> None:
+    """Zip controller-pack/ (Controlify default binds + radial menu) into resourcepacks/.
+    Fixed timestamps and order, so the zip (and its packwiz hash) only changes with its content."""
+    src = ROOT / "controller-pack"
+    out = ROOT / "resourcepacks" / CONTROLLER_PACK
+    out.parent.mkdir(exist_ok=True)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(p for p in src.rglob("*") if p.is_file()):
+            info = zipfile.ZipInfo(f.relative_to(src).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, f.read_bytes())
+    if not out.exists() or out.read_bytes() != buf.getvalue():
+        out.write_bytes(buf.getvalue())
+        print(f"wrote {out.relative_to(ROOT)}: run 'packwiz refresh' before committing")
+    else:
+        print(f"{out.relative_to(ROOT)} unchanged")
+
+
 def bootstrap() -> bytes:
     req = urllib.request.Request(BOOTSTRAP_URL, headers={"User-Agent": "cobble-crew-build"})
     data = urllib.request.urlopen(req).read()
@@ -158,6 +183,7 @@ def bootstrap() -> bytes:
 
 
 def main() -> None:
+    controller_pack()
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("instance.cfg", instance_cfg())

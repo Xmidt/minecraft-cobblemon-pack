@@ -26,6 +26,12 @@ goes live on the next server start / client launch. Never push a half-finished c
 - Don't add TMCraft/SimpleTMs: Cobblemon 1.8 has TMs.
 - After changes: `packwiz refresh`, update README mod tables, commit (what/version/side/why). Push only when asked.
 
+## Controller layout
+`controller-pack/` is a resource pack that layers Controlify defaults (`default_bind/default.json`: modded
+keybinds are `fabric-key-binding-api-v1:<keybind name>`; `default_config/default.json`: radial menu actions).
+`prism/build-instance.py` zips it to `resourcepacks/cobble-crew-controller.zip` (deterministic) and switches it
+on in options.txt `resourcePacks`. After editing it: run the build, then `packwiz refresh`.
+
 ## Verifying a change (what was done for 1.0.0)
 1. Dependency/side check against Modrinth metadata (every required dep present on the dependant's sides).
 2. Jar-level check: download client-side jars, read `fabric.mod.json` `depends` (incl. nested `jars`).
