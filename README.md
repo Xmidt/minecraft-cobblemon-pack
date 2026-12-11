@@ -117,11 +117,11 @@ Fabric API, Fabric Language Kotlin, Accessories, Architectury API, Asymmetric Ba
 
 ## For the server
 
-The server is itzg's [`docker-minecraft-server`](https://docker-minecraft-server.readthedocs.io/) as a rootless Podman Quadlet on mining-rack, and it pulls this pack from `PACKWIZ_URL`. It shares port 25565 with The Brass Line and The Brass Workshop, so **only one of the three runs at a time**.
+The server is itzg's [`docker-minecraft-server`](https://docker-minecraft-server.readthedocs.io/) as a rootless Podman Quadlet on mining-rack, and it pulls this pack from `PACKWIZ_URL`. It shares port 25565 with The Brass Line, The Brass Workshop and Cobbleverse Crew ([Xmidt/minecraft-cobbleverse-crew](https://github.com/Xmidt/minecraft-cobbleverse-crew)), so **only one of the four runs at a time**.
 
-Files in [`server/`](server/) (they cover all three Minecraft servers on mining-rack):
+Files in [`server/`](server/) (they cover all four Minecraft servers on mining-rack):
 - `minecraft-cobblemon.container`: the quadlet. Copy it to `~/.config/containers/systemd/`. No `[Install]`: nothing starts a Minecraft server at boot except `mc-boot.service`.
-- `mc-swap`: switches between `brass-line`, `brass-workshop` and `cobblemon`, refuses while anyone is online, and remembers the last server it started (`~/.local/state/mc-swap/active`).
+- `mc-swap`: switches between `brass-line`, `brass-workshop`, `cobblemon` and `cobbleverse`, refuses while anyone is online, and remembers the last server it started (`~/.local/state/mc-swap/active`).
 - `mc-boot.service`: user unit that runs `mc-swap boot` at boot, which starts the last active server.
 - `mc-control.py` + `mc-control.service`: status and switch API on port 8098 for Home Assistant (`GET /api/status`, `POST /api/switch` with a bearer token from `~/.config/mc-control/token`).
 

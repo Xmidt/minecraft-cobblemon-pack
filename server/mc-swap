@@ -3,7 +3,7 @@
 # Refuses to stop a server while players are online (owner rule).
 # Remembers the last server it started; `mc-swap boot` (run by mc-boot.service) starts that one.
 set -euo pipefail
-units=(brass-line brass-workshop cobblemon)
+units=(brass-line brass-workshop cobblemon cobbleverse)
 default=cobblemon
 state_dir="$HOME/.local/state/mc-swap"
 active_file="$state_dir/active"
@@ -31,7 +31,7 @@ case "$target" in
     echo "Boot: starting $t (last active)…"
     systemctl --user start --no-block "$(svc "$t")"
     exit 0 ;;
-  *) valid "$target" || { echo "usage: mc-swap [status|boot|brass-line|brass-workshop|cobblemon]" >&2; exit 2; } ;;
+  *) valid "$target" || { echo "usage: mc-swap [status|boot|brass-line|brass-workshop|cobblemon|cobbleverse]" >&2; exit 2; } ;;
 esac
 
 if running "$target"; then echo "$target is already running."; remember "$target"; exit 0; fi

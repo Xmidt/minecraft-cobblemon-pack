@@ -27,6 +27,7 @@ SERVERS = {
     "brass-line": {"name": "The Brass Line", "game": "Forge 1.20.1 · Create survival", "icon": "mdi:train"},
     "brass-workshop": {"name": "The Brass Workshop", "game": "Forge 1.20.1 · Create creative", "icon": "mdi:hammer-wrench"},
     "cobblemon": {"name": "Cobble Crew", "game": "Fabric 1.21.1 · Cobblemon", "icon": "mdi:pokeball"},
+    "cobbleverse": {"name": "Cobbleverse Crew", "game": "Fabric 1.21.1 · COBBLEVERSE creative", "icon": "mdi:pokemon-go"},
 }
 CACHE_SECONDS = 10
 _cache = {"at": 0.0, "data": None}
@@ -86,7 +87,7 @@ def world(slug):
             return env.get("LEVEL")
         except OSError:
             return None
-    return {"brass-workshop": "TheCreative", "cobblemon": "world"}.get(slug)
+    return {"brass-workshop": "TheCreative", "cobblemon": "world", "cobbleverse": "world"}.get(slug)
 
 
 def last_active():
