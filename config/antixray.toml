@@ -1,0 +1,22 @@
+# Cobble Crew: AntiXray defaults plus the ores of the Pokémon mods (server only).
+
+# Default values
+enabled = false
+
+# World specific values
+[overworld]
+enabled = true
+engineMode = 3
+maxBlockHeight = 256
+updateRadius = 2
+lavaObscures = false
+hiddenBlocks = ["#c:ores", "cobblemonraiddens:raidite_ore", "cobblemonraiddens:deepslate_raidite_ore", "legendarymonuments:galar_particle_ore", "legendarymonuments:deepslate_galar_particle_ore", "raw_copper_block", "raw_iron_block", "raw_gold_block", "!#antixray:hidden_only_ores"]
+replacementBlocks = ["#antixray:hidden_only_ores", "mega_showdown:keystone_ore", "legendarymonuments:ancient_rubble_ore", "stone", "deepslate", "andesite", "calcite", "diorite", "dirt", "granite", "gravel", "sand", "tuff", "mossy_cobblestone", "obsidian", "clay", "infested_stone", "amethyst_block", "budding_amethyst", "chest"]
+
+[the_nether]
+enabled = true
+engineMode = 1
+maxBlockHeight = 128
+updateRadius = 2
+lavaObscures = true
+hiddenBlocks = ["ancient_debris", "cobblemon:nether_fire_stone_ore", "nether_quartz_ore", "nether_gold_ore", "gold_block", "gilded_blackstone"]

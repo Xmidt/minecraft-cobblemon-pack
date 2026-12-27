@@ -1,0 +1,13 @@
+name = "Cobblemon Outbreaks"
+filename = "cobblemon_outbreaks-fabric-1.1.2.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/nxE2RfXE/versions/Rlt9c9kz/cobblemon_outbreaks-fabric-1.1.2.jar"
+hash-format = "sha512"
+hash = "f338a203cc6db10cf9d50642491ca8c41532f7025a94c9b547655ae8d7fd7d57b04785cbb0396b5b6a4fe16cbe038895e1c689e8157fb6c90fcd7f60208eb6ab"
+
+[update]
+[update.modrinth]
+mod-id = "nxE2RfXE"
+version = "Rlt9c9kz"

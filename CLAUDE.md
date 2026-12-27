@@ -33,6 +33,9 @@ goes live on the next server start / client launch. Never push a half-finished c
 - `config/rctmod-server.toml`: only our overrides, the mod fills in the rest. Level cap = max(`initialLevelCap`, next
   series trainer), so 100 removes it; `forceBattleOnSight = false`. Trainers and gyms stay optional.
 - **Raid Dens and Asymmetric Battles API go together:** Raid Dens 0.14.11 needs the API >= 1.5.6.
+- `config/antixray.toml` (the mod reads this name, not the `antixray-fabric.toml` in its jar): defaults plus ores missing
+  from `#c:ores`. Add the ores of new mods here; a wrong id logs `Unknown block id` at startup.
+- Follow Me defaults to the grave key, which clashes with the Raid Dens mouse key: `prism/keybinds.json` puts it on comma.
 
 ## Controller layout
 `controller-pack/` is a resource pack that layers Controlify defaults (`default_bind/default.json`: modded

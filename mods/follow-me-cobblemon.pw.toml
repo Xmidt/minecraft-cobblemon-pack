@@ -1,0 +1,13 @@
+name = "Follow me [Cobblemon]"
+filename = "followme-3.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/AKkRTKQc/versions/qM5cbOmX/followme-3.0.0.jar"
+hash-format = "sha512"
+hash = "14f963d6aafec7bb931335814ae5c09e1807d6f38453571877c76eb398f192af39206e96b809f2f52a2c9c55580021373091c94a79552dfd46780fd836161f9d"
+
+[update]
+[update.modrinth]
+mod-id = "AKkRTKQc"
+version = "qM5cbOmX"

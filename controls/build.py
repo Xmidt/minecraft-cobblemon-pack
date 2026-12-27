@@ -25,7 +25,7 @@ GAMES['cobble-crew'] = (
      'R': ('Send out\nPokémon', 'item'), 'Z': ('Party ▲', 'item'), 'X': ('Party ▼', 'item'), 'C': ('Summary', 'item'),
      'V': ('PokéNav', 'item'), 'O': ('Hide\nparty', 'item'), 'LAlt': ('Ride look', 'item'), 'G': ('Ball\nodds', 'item'),
      'J': ('Battle\nlog', 'item'), 'K': ('Cobblebase\nsettings', 'item'), 'Y': ('Raid yes', 'item'), 'N': ('Raid no', 'item'),
-     '`': ('Raid\nmouse', 'item'),
+     '`': ('Raid\nmouse', 'item'), ',': ('Follow\nme', 'item'),
      'M': ('World\nmap', 'view'), 'I': ('Big\nminimap', 'view'), 'B': ('New\nwaypoint', 'view'), 'U': ('Waypoint\nlist', 'view'),
      '[': ('Minimap\nsettings', 'view'), ']': ('Map\nsettings', 'view'), 'RShift': ('Map menus: confirm', 'view'),
      'P': ('Social', 'system'), "'": ('Claims', 'system'), ';': ('Party\nscreen', 'system'), 'H': ('Acces-\nsories', 'system'),

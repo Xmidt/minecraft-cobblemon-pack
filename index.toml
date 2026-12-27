@@ -1,12 +1,21 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/antixray.toml"
+hash = "3f57bca3a2c176cd152c7f795089b7d8c8930fbc8893604252b332922a71b78e"
+
+[[files]]
 file = "config/rctmod-server.toml"
 hash = "3ad17dad336d5ab48e08e04600dc74a65dc72f116d99d8e915c571c423680057"
 
 [[files]]
 file = "mods/accessories.pw.toml"
 hash = "ba7432aebc67e37b6adc4ccd296599dc0fd383f55d2026e79d3f7bb28fc2a89f"
+metafile = true
+
+[[files]]
+file = "mods/anti-xray.pw.toml"
+hash = "7e13fd4866e0914226b1a78894da78a6ef3b0712e8e25d25e0b56fb56547a87b"
 metafile = true
 
 [[files]]
@@ -95,6 +104,11 @@ hash = "fff31a4e1b8891e2d654b3be08a85a8c09083b0203964c1aebb656b8371855fb"
 metafile = true
 
 [[files]]
+file = "mods/cobblemon-outbreaks.pw.toml"
+hash = "0204e2ee2737a62e3ad1a8dd0e689f2bd6a8166cf473fcdf030708817f30adcd"
+metafile = true
+
+[[files]]
 file = "mods/cobblemon-pasture-loot.pw.toml"
 hash = "fe8d49fea199638a0170372cebb38c102b9d87c97aedd69c573a66c2edd323be"
 metafile = true
@@ -167,6 +181,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "1d5799cd3b6ea714602c18546b99ba894e7511835b77803304792468fb7ee187"
+metafile = true
+
+[[files]]
+file = "mods/follow-me-cobblemon.pw.toml"
+hash = "30669597c1b1afd83aa7e5b2180639d8414c69dbb3632f3ee67dbee80e59c2a7"
 metafile = true
 
 [[files]]

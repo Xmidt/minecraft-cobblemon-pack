@@ -51,7 +51,8 @@
         {"id": "key.cobblebase.settings", "key": "key.keyboard.k", "label": "Cobblebase settings (jobs are set on the Pasture Block)", "short": "Base ⚙"},
         {"id": "key.cobblemonraiddens.accept", "key": "key.keyboard.y", "label": "Raid: accept (Yes)", "short": "Raid yes"},
         {"id": "key.cobblemonraiddens.deny", "key": "key.keyboard.n", "label": "Raid: decline (No)", "short": "Raid no"},
-        {"id": "key.cobblemonraiddens.mouse", "key": "key.keyboard.grave.accent", "label": "Raid: show mouse cursor", "short": "Raid mouse"}
+        {"id": "key.cobblemonraiddens.mouse", "key": "key.keyboard.grave.accent", "label": "Raid: show mouse cursor", "short": "Raid mouse"},
+        {"id": "key.followme.toggle", "key": "key.keyboard.comma", "label": "Follow Me: Pokémon walk behind you on/off", "short": "Follow me"}
       ]
     },
     {
