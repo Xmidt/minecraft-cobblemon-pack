@@ -29,6 +29,11 @@ goes live on the next server start / client launch. Never push a half-finished c
 - Don't add TMCraft/SimpleTMs: Cobblemon 1.8 has TMs.
 - After changes: `packwiz refresh`, update README mod tables, commit (what/version/side/why). Push only when asked.
 
+## Gameplay tweaks
+- `config/rctmod-server.toml`: only our overrides, the mod fills in the rest. Level cap = max(`initialLevelCap`, next
+  series trainer), so 100 removes it; `forceBattleOnSight = false`. Trainers and gyms stay optional.
+- **Raid Dens and Asymmetric Battles API go together:** Raid Dens 0.14.11 needs the API >= 1.5.6.
+
 ## Controller layout
 `controller-pack/` is a resource pack that layers Controlify defaults (`default_bind/default.json`: modded
 keybinds are `fabric-key-binding-api-v1:<keybind name>`; `default_config/default.json`: radial menu actions).

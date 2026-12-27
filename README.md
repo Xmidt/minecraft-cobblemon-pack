@@ -79,10 +79,12 @@ From then on, every launch checks this repo and pulls whatever changed.
 |---|---|
 | **Cobblemon** 1.8.4 | The Pokémon themselves: catching, battles, PCs, healing machines, riding, TMs, berries, apricorns |
 | **Mega Showdown** | Mega Evolution, Z-Moves, Terastallization, Dynamax/Gigantamax |
-| **Radical Cobblemon Trainers** (+ API) | 1,500+ NPC trainers spawn around the world, with a progression series and gym-style leaders. Defeat them to unlock the next tier |
+| **Radical Cobblemon Trainers** (+ API) | 1,500+ NPC trainers spawn around the world, with a progression series and gym-style leaders. All optional here: no level cap, and trainers don't force you into a battle |
 | **CobbleDollars** | Money from battles, and merchants that sell Poké Balls, potions and evolution items |
 | **Cobbreeding** | Pokémon eggs and breeding at a pasture |
-| **Raid Dens** | Co-op raid battles against powerful Pokémon (good with friends) |
+| **Cobblemon Incubator** | A machine that hatches eggs faster and can take them straight from a pasture |
+| **Raid Dens** | Co-op raid battles against powerful Pokémon (good with friends). The Raid Scanner finds raid crystals, the Raid Flare calls in an NPC helper |
+| **Raid Dens Icons** | Shows raid dens on Xaero's map |
 | **Legendary Monuments** | Structures and quests to find and summon legendaries |
 | **Cobblemon Additions** | Pokémon-themed village variants |
 | **PokéNav** | A Poké Navigator item to track and find specific Pokémon nearby |
@@ -98,6 +100,7 @@ From then on, every launch checks this repo and pulls whatever changed.
 ### Survival and multiplayer
 | Mod | What it adds |
 |---|---|
+| **CobbleFurnies** | Pokémon-flavoured furniture for your base |
 | **Waystones** | Fast travel between waystones you've found |
 | **Open Parties and Claims** | Claim chunks so friends can't (accidentally) wreck your base, and form parties |
 | **Simple Voice Chat** | Proximity voice chat in game |

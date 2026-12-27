@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/rctmod-server.toml"
+hash = "3ad17dad336d5ab48e08e04600dc74a65dc72f116d99d8e915c571c423680057"
+
+[[files]]
 file = "mods/accessories.pw.toml"
 hash = "ba7432aebc67e37b6adc4ccd296599dc0fd383f55d2026e79d3f7bb28fc2a89f"
 metafile = true
@@ -17,7 +21,7 @@ metafile = true
 
 [[files]]
 file = "mods/asymmetric-battles-api.pw.toml"
-hash = "152a68c7fa994e6a0f485a7cf50989349a1e469d84ec1f1eb5c9c47519eb3553"
+hash = "b81f2775c61e2edd41fb6583d693caa872a3630c1876ea1f081a41a3c89260c0"
 metafile = true
 
 [[files]]
@@ -61,6 +65,11 @@ hash = "b61d3783e85f963d6235bf86e0d09a3f9e0030634654b07327600ca6b939d627"
 metafile = true
 
 [[files]]
+file = "mods/cobblefurnies.pw.toml"
+hash = "bc4e4ba104df378021e1a23677456f688026bd24f798f9b1c1dd817d8a420fb4"
+metafile = true
+
+[[files]]
 file = "mods/cobblemon-additions.pw.toml"
 hash = "890c06908f2ff2abcbaed7af89583e639750b52762005eb121158d01fc51a8ab"
 metafile = true
@@ -76,6 +85,11 @@ hash = "6355a0256233330a059d3ebcf5880f96b0ed24b358263b0d2ad23725e9d709c6"
 metafile = true
 
 [[files]]
+file = "mods/cobblemon-incubator.pw.toml"
+hash = "9f0d122fc92145e944efec626ae89da017c8e5576699ecd96b1db7fd004dc6c9"
+metafile = true
+
+[[files]]
 file = "mods/cobblemon-mega-showdown.pw.toml"
 hash = "fff31a4e1b8891e2d654b3be08a85a8c09083b0203964c1aebb656b8371855fb"
 metafile = true
@@ -88,6 +102,11 @@ metafile = true
 [[files]]
 file = "mods/cobblemon-pokenav.pw.toml"
 hash = "8346b9e98280614fa99abe960ceca39602f9b94f664fa969636ec209f03c3344"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-raid-dens-icons.pw.toml"
+hash = "bdf9b059a00e395d3e0778d2f77982e4cae4f2d0e07f13a4e239c9949cefe241"
 metafile = true
 
 [[files]]
@@ -112,7 +131,7 @@ metafile = true
 
 [[files]]
 file = "mods/cobblemonraiddens.pw.toml"
-hash = "818a46fdce41122af18787c205e0b78105284f7c3a5a381e4e8805820eae2900"
+hash = "1ca3dc52801c84b73b6ecd3dc5ddbe2c38d142c8f177bda2b0b4040e9f9518bc"
 metafile = true
 
 [[files]]

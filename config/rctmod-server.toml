@@ -1,0 +1,8 @@
+# Cobble Crew: trainers are optional. The mod fills in every other setting with its default.
+[Trainers]
+	# Trainers don't pull players into a battle just by seeing them.
+	forceBattleOnSight = false
+
+[Players]
+	# Level cap is max(this, next series trainer), so 100 means no cap in or out of a series.
+	initialLevelCap = 100

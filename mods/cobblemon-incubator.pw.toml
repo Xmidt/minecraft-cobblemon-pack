@@ -1,0 +1,13 @@
+name = "Cobblemon Incubator"
+filename = "cobblemon_incubator-fabric-1.1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iCjYB9NB/versions/U5WmsdDK/cobblemon_incubator-fabric-1.1.2.jar"
+hash-format = "sha512"
+hash = "483025a37ab798e304093445bc151c50d117ba95d2f14e97f4c299d85251e30982807717fae61f1ab4b400e3f33cfaeb04d34caf4a67c04f0cf5349a80dc3243"
+
+[update]
+[update.modrinth]
+mod-id = "iCjYB9NB"
+version = "U5WmsdDK"
